@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Serás mi San Valentín? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Corazones flotantes de fondo */
+        .heart-bg {
+            position: fixed;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 15s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #c74375;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.8;
+            margin: 30px 0;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reasons {
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .reason-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .reason-item:nth-child(1) { animation-delay: 0.2s; }
+        .reason-item:nth-child(2) { animation-delay: 0.4s; }
+        .reason-item:nth-child(3) { animation-delay: 0.6s; }
+        .reason-item:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reason-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 10px 25px rgba(199, 67, 117, 0.3);
+        }
+
+        .reason-emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .reason-text {
+            color: #5a3e5e;
+            font-weight: bold;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(199, 67, 117, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .celebration.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .celebration h2 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 30px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .celebration-hearts {
+            font-size: 3em;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5em;
+            animation: sparkleAnim 2s ease infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        .love-meter {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .meter-container {
+            background: #f0f0f0;
+            border-radius: 25px;
+            height: 30px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .meter-fill {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .interactive-poem {
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5ec 100%);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-poem:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(199, 67, 117, 0.2);
+        }
+
+        .poem-line {
+            margin: 10px 0;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .poem-line.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 ¿Serás mi San Valentín? 💕</h1>
+        
+        <div class="message">
+            Hola mi amor, este 14 de febrero quiero que sea especial, 
+            y no hay nadie más con quien quiera pasar este día que contigo...
+        </div>
+
+        <div class="love-meter">
+            <div style="color: #c74375; font-weight: bold; margin-bottom: 10px;">
+                Medidor de amor 💖
+            </div>
+            <div class="meter-container">
+                <div class="meter-fill" id="loveMeter">0%</div>
+            </div>
+        </div>
+
+        <div class="interactive-poem" id="poem">
+            <div style="color: #c74375; font-weight: bold; margin-bottom: 15px;">
+                ✨ Haz click para ver un mensaje especial ✨
+            </div>
+            <div class="poem-line">En cada momento que paso contigo,</div>
+            <div class="poem-line">el mundo parece más bonito,</div>
+            <div class="poem-line">Tu sonrisa ilumina mis días,</div>
+            <div class="poem-line">y tu amor me da alegría.</div>
+            <div class="poem-line">Por eso hoy te pregunto con el corazón,</div>
+            <div class="poem-line">¿Serás mi San Valentín esta ocasión? 💕</div>
+        </div>
+
+        <div class="reasons">
+            <div style="color: #c74375; font-weight: bold; margin-bottom: 20px; font-size: 1.2em;">
+                Razones por las que quiero que seas mi San Valentín:
+            </div>
+            <div class="reason-item">
+                <span class="reason-emoji">✨</span>
+                <span class="reason-text">Porque tu sonrisa ilumina mis días</span>
+            </div>
+            <div class="reason-item">
+                <span class="reason-emoji">💖</span>
+                <span class="reason-text">Porque contigo todo es mejor</span>
+            </div>
+            <div class="reason-item">
+                <span class="reason-emoji">🌟</span>
+                <span class="reason-text">Porque eres la persona más especial para mí</span>
+            </div>
+            <div class="reason-item">
+                <span class="reason-emoji">💕</span>
+                <span class="reason-text">Porque te amo con todo mi corazón</span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="yes-btn" onclick="sayYes()">¡SÍ QUIERO! 💕</button>
+            <button class="no-btn" onclick="sayNo()" id="noBtn">No sé... 🤔</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <h2>¡SABÍA QUE DIRÍAS QUE SÍ! 💕</h2>
+        <div class="celebration-hearts">💖 💕 💗 💓 💝</div>
+        <p style="color: white; font-size: 1.5em; margin-top: 30px;">¡Eres la mejor San Valentín del mundo!</p>
+    </div>
+
+    <script>
+        // Crear corazones flotantes de fondo
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        setInterval(createFloatingHeart, 2000);
+
+        // Medidor de amor
+        setTimeout(() => {
+            document.getElementById('loveMeter').style.width = '100%';
+            setTimeout(() => {
+                document.getElementById('loveMeter').textContent = '100%';
+            }, 1000);
+        }, 500);
+
+        // Poema interactivo
+        let poemClicked = false;
+        document.getElementById('poem').addEventListener('click', function() {
+            if (!poemClicked) {
+                const lines = document.querySelectorAll('.poem-line');
+                lines.forEach((line, index) => {
+                    setTimeout(() => {
+                        line.classList.add('visible');
+                    }, index * 300);
+                });
+                poemClicked = true;
+            }
+        });
+
+        // Botón NO que se hace más pequeño y cambia de texto
+        let noClickCount = 0;
+        const noMessages = [
+            "No sé... 🤔",
+            "¿Segura? 🥺",
+            "Piénsalo mejor... 💭",
+            "¡Dale que sí! 🙏",
+            "Por favorcito... 🥹"
+        ];
+
+        function sayNo() {
+            noClickCount++;
+            const noBtn = document.getElementById('noBtn');
+            
+            if (noClickCount < noMessages.length) {
+                noBtn.textContent = noMessages[noClickCount];
+                noBtn.style.transform = `scale(${1 - noClickCount * 0.15})`;
+            } else {
+                // Después del último intento, mover el botón
+                const x = Math.random() * 200 - 100;
+                const y = Math.random() * 200 - 100;
+                noBtn.style.position = 'relative';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        }
+
+        function sayYes() {
+            // Crear sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = '✨';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() + 's';
+                    document.getElementById('celebration').appendChild(sparkle);
+                }, i * 100);
+            }
+
+            // Mostrar celebración
+            document.getElementById('celebration').classList.add('active');
+
+            // Confetti de corazones
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = ['💕', '💖', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    confetti.style.zIndex = '1001';
+                    confetti.style.animation = `float ${Math.random() * 3 + 3}s linear`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 6000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
